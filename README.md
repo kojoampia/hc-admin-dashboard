@@ -2,27 +2,23 @@
 
 <!-- prettier-ignore-start -->
 
-> [!WARNING]
-> **Deprecated.** This dashboard has been superseded by
+> [!IMPORTANT]
+> **Retired and archived.** This repository is read-only. It has been superseded by
 > [hc-admin-app](https://github.com/kojoampia/hc-admin-app) — the Abofonsa BridgeCare console,
-> generated from the same JDL as hc-admin-service's console domain model. New admin work belongs
+> generated from the same JDL as hc-admin-service's console domain model. All admin work belongs
 > there.
 >
-> **It is still what serves <https://admin.abofonsa.com>.** Deprecated means "do not start new work
-> here", not "unused": the production deployment's compose file still runs this image, and the console has no
-> Dockerfile, no compose entry and no release pipeline of its own yet. Security and operational
-> fixes still land here until it does.
+> <https://admin.abofonsa.com> has run the console since **2026-08-08**. This dashboard no longer
+> serves it, is no longer deployed, and no longer receives fixes of any kind.
 >
-> Two things have to be true before this repository can be retired, and neither is today:
+> The two conditions this banner used to list as blocking retirement were both met before the
+> cutover: the console gained a Dockerfile, a compose service and a release pipeline in
+> hc-admin-ci, and its entity services now pass `'hcadminservice'` to `getEndpointFor` so they
+> route through the gateway as `/services/hcadminservice/**`.
 >
-> 1. **The console is deployable.** It needs a `web.Dockerfile` equivalent, a compose service and a
->    `release.yml`, none of which exist.
-> 2. **The console can reach the backend.** Its 23 entity services call `api/<entity>` with no
->    microservice segment, so every one of them 404s through the gateway, which routes
->    `/services/hcadminservice/**`. This repository's services pass `'hcadminservice'` as the second
->    argument to `getEndpointFor`; the console's do not.
->
-> Until both land, treat this as maintained-but-closed: fixes yes, features no.
+> The code stays public because it is referenced by the design-system notes and the plan documents
+> in the other repositories, and because `hc-professional/web` shares the BridgeCare palette
+> defined here. Read it; do not build on it.
 
 <!-- prettier-ignore-end -->
 
